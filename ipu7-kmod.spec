@@ -9,12 +9,15 @@
 
 Name:       ipu7-kmod
 Version:    0^%{date}git%{shortcommit}
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Kernel drivers for the IPU7 and sensors
 License:    GPL-2.0-only
 URL:        https://github.com/intel/ipu7-drivers
 
 Source0:    %{url}/archive/%{commit}.tar.gz#/ipu7-drivers-%{shortcommit}.tar.gz
+
+# The IPU7 modules need the Intel CVS (vision) kernel module:
+%global AkmodsBuildRequires vision-kmod
 
 # Get the needed BuildRequires (in parts depending on what we build for):
 BuildRequires:  kmodtool
@@ -62,5 +65,8 @@ done
 %{?akmod_install}
 
 %changelog
+* Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260630gitba5db74-2
+- Require the vision-kmod (Intel CVS) kernel module.
+
 * Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260630gitba5db74-1
 - First build.
