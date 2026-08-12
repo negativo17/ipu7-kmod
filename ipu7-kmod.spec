@@ -1,6 +1,6 @@
-%global commit ba5db745b26e54abbe459e1a38ff1d22d0fe0caa
+%global commit 495acc90feb09d8008c0a6228fb8bb4c6415ca62
 %global shortcommit %{sub %{commit} 1 7}
-%global date 20260630
+%global date 20260812
 
 # Build only the akmod package and no kernel module packages:
 %define buildforkernels akmod
@@ -9,7 +9,7 @@
 
 Name:       ipu7-kmod
 Version:    0^%{date}git%{shortcommit}
-Release:    3%{?dist}
+Release:    1%{?dist}
 Summary:    Kernel drivers for the IPU7 and sensors
 License:    GPL-2.0-only
 URL:        https://github.com/intel/ipu7-drivers
@@ -66,6 +66,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Wed Aug 12 2026 Simone Caronni <negativo17@gmail.com> - 0^20260812git495acc9-1
+- Update to latest snapshot.
+
 * Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260630gitba5db74-3
 - Require akmod-vision specifically, so the akmod flavour is not satisfied by
   the DKMS vision variant.
