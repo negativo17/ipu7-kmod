@@ -1,6 +1,6 @@
-%global commit 495acc90feb09d8008c0a6228fb8bb4c6415ca62
+%global commit 484d713a0a16635fef5a50975687d5f34fcb535e
 %global shortcommit %{sub %{commit} 1 7}
-%global date 20260812
+%global date 20261021
 
 # Build only the akmod package and no kernel module packages:
 %define buildforkernels akmod
@@ -9,7 +9,7 @@
 
 Name:       ipu7-kmod
 Version:    0^%{date}git%{shortcommit}
-Release:    2%{?dist}
+Release:    1%{?dist}
 Summary:    Kernel drivers for the IPU7 and sensors
 License:    GPL-2.0-only
 URL:        https://github.com/intel/ipu7-drivers
@@ -65,6 +65,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20261021git484d713-1
+- Update to latest snapshot.
+
 * Wed Sep 16 2026 Simone Caronni <negativo17@gmail.com> - 0^20260812git495acc9-2
 - Drop the akmod-vision dependency, intel_cvs is in the kernel since 7.2.
 
