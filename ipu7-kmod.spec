@@ -1,6 +1,6 @@
-%global commit 484d713a0a16635fef5a50975687d5f34fcb535e
+%global commit be28ac0f2c2e7885858b48d24867acdd01f6219a
 %global shortcommit %{sub %{commit} 1 7}
-%global date 20261021
+%global date 20261123
 
 # Build only the akmod package and no kernel module packages:
 %define buildforkernels akmod
@@ -65,6 +65,9 @@ done
 %{?akmod_install}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20261123gitbe28ac0-1
+- Update to latest snapshot.
+
 * Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20261021git484d713-1
 - Update to latest snapshot.
 
